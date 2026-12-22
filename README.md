@@ -49,7 +49,7 @@ hydra -l testuser -P passwords.txt ssh://192.168.246.131
 
 **Result:** Hydra recovered the valid password in a single pass, confirming the account was vulnerable to brute-forcing.
 
-![Hydra attack result](screenshots/01-hydra-attack.png)
+![Hydra attack result](01-hydra-attack.png)
 *Hydra successfully brute-forced the `testuser` SSH account.*
 
 ### 3. Detect the attack (Ubuntu)
@@ -62,7 +62,7 @@ sudo grep "Failed password" /var/log/auth.log
 
 **Result:** Multiple `Failed password for testuser` entries from the Kali IP (`192.168.246.133`), confirming the attack was detectable from server-side logs alone.
 
-![auth.log failed password entries](screenshots/02-auth-log.png)
+![auth.log failed password entries](02-auth-log.png)
 *Authentication log showing repeated failed login attempts from the attacking host.*
 
 ### 4. Block the attacker automatically (Fail2ban)
@@ -85,7 +85,7 @@ sudo fail2ban-client status sshd
 
 **Result:** After repeating the attack, Fail2ban automatically detected and banned the attacker's IP.
 
-![Fail2ban banned IP](screenshots/03-fail2ban-banned.png)
+![Fail2ban banned IP](03-fail2ban-banned.png)
 *Fail2ban status showing the attacking IP under the banned list.*
 
 ### 5. Harden the server (SSH key authentication)
@@ -113,7 +113,7 @@ sudo deluser --remove-home testuser
 
 **Result:** Login succeeded instantly with no password prompt, and password authentication was fully disabled afterward.
 
-![SSH key login success](screenshots/04-ssh-key-login.png)
+![SSH key login success](04-ssh-key-login.png)
 *Logging in with an SSH key — no password required.*
 
 ## Results Summary
